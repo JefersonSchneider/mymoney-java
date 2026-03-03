@@ -1,5 +1,6 @@
 package com.mymoney.model;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -18,13 +19,16 @@ public class Categoria {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
+	@Column(nullable = false, length = 100)
 	private String nome;
 
 	@Enumerated(EnumType.STRING)
 	private TipoCategoria tipo; // Debito ou Credito
 
 	private String descricao;
-	private boolean ativo;
+	
+	@Column(nullable = false)
+	private boolean ativo = true;
 
 	@ManyToOne
     @JoinColumn(name = "usuario_id")

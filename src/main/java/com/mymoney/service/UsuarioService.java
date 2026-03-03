@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 import com.mymoney.model.Usuario;
 import com.mymoney.repository.UsuarioRepository;
 
+import jakarta.persistence.EntityNotFoundException;
+
 @Service
 public class UsuarioService {
 
@@ -25,7 +27,8 @@ public class UsuarioService {
 	}
 
 	public Usuario buscarPorId(Long id) {
-		return usuarioRepository.findById(id).orElse(null);
+		return usuarioRepository.findById(id)
+				.orElseThrow(() -> new EntityNotFoundException("Usuário com ID " + id + " não encontrado"));
 	}
 
 	public void deletar(Long id) {
